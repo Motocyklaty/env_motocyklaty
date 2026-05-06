@@ -1,0 +1,238 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\TreasuryExpenseResource\Pages;
+use App\Models\Letter;
+use App\Models\TreasuryExpense;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
+
+class TreasuryExpenseResource extends Resource
+{
+    protected static ?string $model = TreasuryExpense::class;
+
+    protected static ?string $navigationLabel = 'الخزنة';
+    protected static ?string $modelLabel = 'صرف';
+    protected static ?string $pluralModelLabel = 'مصروفات الخزنة';
+    protected static ?string $navigationIcon = 'heroicon-o-banknotes';
+    protected static ?string $navigationGroup = 'إدارة المعرض';
+    protected static ?int $navigationSort = 20;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return static::canViewAny();
+    }
+
+    public static function canViewAny(): bool
+    {
+        $user = Auth::user();
+
+        return (bool) (
+            $user?->is_super_admin ||
+            $user?->role === 'super_admin' ||
+            $user?->is_admin ||
+            $user?->role === 'admin'
+        );
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+        $user = Auth::user();
+
+        if ($user?->is_super_admin || $user?->role === 'super_admin') {
+            return $query;
+        }
+
+        return $query->where('warehouse_id', $user?->warehouse_id);
+    }
+
+    protected static function getWarehouseIncome(int $warehouseId): float
+    {
+        return Letter::query()
+            ->whereHas('inventory', function ($query) use ($warehouseId) {
+                $query->where('warehouse_id', $warehouseId);
+            })
+            ->get()
+            ->sum(function (Letter $letter) {
+                $paid = (float) ($letter->paid ?? 0);
+                $adminFees = (float) ($letter->admin_fees ?? 0);
+                $cash = (float) ($letter->cash ?? 0);
+
+                // لو كاش: المدخولات = المدفوع + المصاريف الإدارية
+                // لو قسط: المدخولات = المدفوع فقط
+                return $cash > 0
+                    ? $paid + $adminFees
+                    : $paid;
+            });
+    }
+
+    protected static function getWarehouseRemaining(int $warehouseId): float
+    {
+        return Letter::query()
+            ->whereHas('inventory', function ($query) use ($warehouseId) {
+                $query->where('warehouse_id', $warehouseId);
+            })
+            ->sum('remaining');
+    }
+
+    protected static function getWarehouseExpenses(int $warehouseId): float
+    {
+        return TreasuryExpense::query()
+            ->where('warehouse_id', $warehouseId)
+            ->sum('total_amount');
+    }
+
+    protected static function moneyFormat(float $amount): string
+    {
+        return number_format($amount, 2) . ' ج';
+    }
+
+    public static function form(Form $form): Form
+    {
+        return $form->schema([
+            Forms\Components\Hidden::make('user_id')
+                ->default(fn () => Auth::id()),
+
+            Forms\Components\Select::make('warehouse_id')
+                ->label('المخزن')
+                ->relationship('warehouse', 'name')
+                ->searchable()
+                ->preload()
+                ->required()
+                ->default(fn () => Auth::user()?->warehouse_id)
+                ->disabled(fn () => !(Auth::user()?->is_super_admin || Auth::user()?->role === 'super_admin'))
+                ->dehydrated(true),
+
+            Forms\Components\DatePicker::make('expense_date')
+                ->label('تاريخ الصرف')
+                ->default(now())
+                ->required(),
+
+            Forms\Components\Repeater::make('items')
+                ->relationship()
+                ->label('بنود الصرف')
+                ->schema([
+                    Forms\Components\TextInput::make('expense_item')
+                        ->label('بند الصرف')
+                        ->required(),
+
+                    Forms\Components\TextInput::make('amount')
+                        ->label('المبلغ')
+                        ->numeric()
+                        ->prefix('ج')
+                        ->required()
+                        ->minValue(1),
+                ])
+                ->columns(2)
+                ->defaultItems(1)
+                ->addActionLabel('إضافة بند')
+                ->columnSpanFull()
+                ->required(),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('expense_date')
+                    ->label('التاريخ')
+                    ->date('Y-m-d')
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('total_amount')
+                    ->label('إجمالي الصرف')
+                    ->suffix(' ج')
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('income_total')
+                    ->label('المدخولات')
+                    ->state(fn (TreasuryExpense $record) => static::moneyFormat(
+                        static::getWarehouseIncome((int) $record->warehouse_id)
+                    )),
+
+                Tables\Columns\TextColumn::make('remaining_total')
+                    ->label('المتبقي')
+                    ->state(fn (TreasuryExpense $record) => static::moneyFormat(
+                        static::getWarehouseRemaining((int) $record->warehouse_id)
+                    )),
+
+                Tables\Columns\TextColumn::make('current_balance')
+                    ->label('الرصيد الحالي')
+                    ->state(function (TreasuryExpense $record) {
+                        $income = static::getWarehouseIncome((int) $record->warehouse_id);
+                        $expenses = static::getWarehouseExpenses((int) $record->warehouse_id);
+
+                        return static::moneyFormat($income - $expenses);
+                    })
+                    ->color(function (TreasuryExpense $record) {
+                        $income = static::getWarehouseIncome((int) $record->warehouse_id);
+                        $expenses = static::getWarehouseExpenses((int) $record->warehouse_id);
+
+                        return ($income - $expenses) < 0 ? 'danger' : 'success';
+                    }),
+
+                Tables\Columns\TextColumn::make('warehouse.name')
+                    ->label('المخزن')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('user.name')
+                    ->label('المستخدم')
+                    ->searchable(),
+            ])
+            ->defaultSort('expense_date', 'desc')
+            ->actions([
+                Tables\Actions\ViewAction::make()->label('عرض'),
+                Tables\Actions\EditAction::make()->label('تعديل'),
+                Tables\Actions\DeleteAction::make()->label('حذف'),
+            ]);
+    }
+
+    public static function mutateFormDataBeforeCreate(array $data): array
+    {
+        $user = Auth::user();
+
+        $data['user_id'] = Auth::id();
+
+        if (!($user?->is_super_admin || $user?->role === 'super_admin')) {
+            $data['warehouse_id'] = $user?->warehouse_id;
+        }
+
+        $data['total_amount'] = collect($data['items'] ?? [])
+            ->sum(fn ($item) => (float) ($item['amount'] ?? 0));
+
+        return $data;
+    }
+
+    public static function mutateFormDataBeforeSave(array $data): array
+    {
+        $user = Auth::user();
+
+        if (!($user?->is_super_admin || $user?->role === 'super_admin')) {
+            $data['warehouse_id'] = $user?->warehouse_id;
+        }
+
+        $data['total_amount'] = collect($data['items'] ?? [])
+            ->sum(fn ($item) => (float) ($item['amount'] ?? 0));
+
+        return $data;
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListTreasuryExpenses::route('/'),
+            'create' => Pages\CreateTreasuryExpense::route('/create'),
+            'view' => Pages\ViewTreasuryExpense::route('/{record}'),
+            'edit' => Pages\EditTreasuryExpense::route('/{record}/edit'),
+        ];
+    }
+}

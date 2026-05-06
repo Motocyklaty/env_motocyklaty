@@ -1,0 +1,522 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+/* =========================
+   FORCE STATS WIDGET DESIGN
+========================= */
+
+/* LIGHT MODE */
+.fi-wi-stats-overview-stat {
+    background: #ffffff !important;
+    border-radius: 18px !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
+    transition: all .25s ease;
+}
+
+/* HOVER */
+.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+}
+
+/* DARK MODE (اللون اللي انت عايزه) */
+.dark .fi-wi-stats-overview-stat {
+    background: #1C293E !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6) !important;
+}
+
+/* =========================
+   TEXT FIX
+========================= */
+
+.dark .fi-wi-stats-overview-stat * {
+    color: #e5e7eb !important;
+}
+
+/* =========================
+   ICON COLORS (اختياري)
+========================= */
+
+.fi-wi-stats-overview-stat svg {
+    opacity: 0.8;
+}
+
+/* =========================
+   SIDEBAR ACTIVE زي الصورة
+========================= */
+
+.fi-sidebar-item-active > a {
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    box-shadow: 0 10px 25px rgba(37,99,235,0.35);
+    border-radius: 12px !important;
+}
+
+/* =========================
+   PAGE BACKGROUND
+========================= */
+
+.fi-body {
+    background: #f5f7fb !important;
+}
+
+.dark .fi-body {
+    background: #0f172a !important;
+}
+
+/* =========================
+   GENERAL CLEAN LOOK
+========================= */
+
+.fi-section,
+.fi-wi-widget {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* =========================
+   FINAL FIXES
+========================= */
+
+/* 1) Top navbar same site color */
+.fi-topbar nav {
+    background: #0B1324 !important;
+    border-bottom: 1px solid rgba(255,255,255,.08) !important;
+    box-shadow: none !important;
+}
+
+.dark .fi-topbar nav {
+    background: #0B1324 !important;
+}
+
+/* 2) Sidebar background same as stats widgets */
+.fi-sidebar,
+.fi-sidebar-header {
+    background: #1C293E !important;
+    border-right: 1px solid rgba(255,255,255,.08) !important;
+}
+
+.fi-sidebar-header {
+    border-bottom: 1px solid rgba(255,255,255,.08) !important;
+}
+
+/* 3) Sidebar active button cleaner */
+.fi-sidebar-item-active > a {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+    box-shadow: 0 0 18px rgba(37,99,235,.35) !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+}
+
+/* 4) Attendance / sections background solid like widgets */
+.fi-section {
+    background: #1C293E !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,.35) !important;
+    border-radius: 18px !important;
+}
+
+/* Light mode section */
+html:not(.dark) .fi-section {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 10px 25px rgba(15,23,42,.06) !important;
+}
+
+/* Keep stats cards same dark color */
+.dark .fi-wi-stats-overview-stat {
+    background: #1C293E !important;
+}
+
+/* Text inside sections */
+.dark .fi-section,
+.dark .fi-section * {
+    color: #e5e7eb;
+}
+
+/* =========================
+   TABLE PREMIUM DESIGN
+========================= */
+
+.fi-ta-ctn {
+    background: #1C293E !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: 0 18px 45px rgba(0,0,0,.35) !important;
+}
+
+.fi-ta-header,
+.fi-ta-content,
+.fi-ta-table {
+    background: transparent !important;
+}
+
+.fi-ta-table thead {
+    background: linear-gradient(135deg, rgba(37,99,235,.18), rgba(124,58,237,.18)) !important;
+}
+
+.fi-ta-header-cell,
+.fi-ta-header-cell span {
+    color: #f8fafc !important;
+    font-weight: 800 !important;
+}
+
+.fi-ta-row {
+    background: rgba(15,23,42,.35) !important;
+    border-bottom: 1px solid rgba(255,255,255,.07) !important;
+}
+
+.fi-ta-row:nth-child(even) {
+    background: rgba(255,255,255,.035) !important;
+}
+
+.fi-ta-row:hover {
+    background: rgba(37,99,235,.16) !important;
+}
+
+.fi-ta-cell {
+    color: #e5e7eb !important;
+}
+
+.fi-ta-cell a {
+    color: #fbbf24 !important;
+    font-weight: 700 !important;
+}
+
+.fi-ta-cell a:hover {
+    color: #f59e0b !important;
+}
+
+/* Search box inside table */
+.fi-ta-header .fi-input-wrp,
+.fi-ta-header input {
+    background: rgba(255,255,255,.07) !important;
+    border-color: rgba(255,255,255,.12) !important;
+    color: #e5e7eb !important;
+}
+
+.fi-ta-header input::placeholder {
+    color: rgba(229,231,235,.55) !important;
+}
+
+/* Checkboxes */
+.fi-checkbox-input {
+    background-color: rgba(255,255,255,.06) !important;
+    border-color: rgba(255,255,255,.18) !important;
+}
+
+.fi-checkbox-input:checked {
+    background-color: #f59e0b !important;
+    border-color: #f59e0b !important;
+}
+
+/* Light mode table */
+html:not(.dark) .fi-ta-ctn {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 12px 30px rgba(15,23,42,.08) !important;
+}
+
+html:not(.dark) .fi-ta-table thead {
+    background: linear-gradient(135deg, rgba(37,99,235,.08), rgba(124,58,237,.08)) !important;
+}
+
+html:not(.dark) .fi-ta-row {
+    background: #ffffff !important;
+    border-bottom: 1px solid #eef2f7 !important;
+}
+
+html:not(.dark) .fi-ta-row:nth-child(even) {
+    background: #f8fafc !important;
+}
+
+html:not(.dark) .fi-ta-row:hover {
+    background: #eff6ff !important;
+}
+
+html:not(.dark) .fi-ta-cell,
+html:not(.dark) .fi-ta-header-cell,
+html:not(.dark) .fi-ta-header-cell span {
+    color: #111827 !important;
+}
+
+html:not(.dark) .fi-ta-cell a {
+    color: #d97706 !important;
+}
+
+/* =========================
+   CAIRO FONT
+========================= */
+
+
+html,
+body,
+.fi-body,
+.fi-main,
+.fi-sidebar,
+.fi-topbar,
+.fi-section,
+.fi-ta-table,
+.fi-btn,
+input,
+textarea,
+select {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+/* تحسين الأرقام */
+* {
+    font-feature-settings: "tnum";
+}
+
+/* =========================
+   FORCE CAIRO FONT
+========================= */
+
+:root {
+    --font-family: 'Cairo', sans-serif !important;
+}
+
+html,
+body,
+button,
+input,
+textarea,
+select,
+.fi-body,
+.fi-main,
+.fi-layout,
+.fi-sidebar,
+.fi-topbar,
+.fi-header,
+.fi-section,
+.fi-ta,
+.fi-ta-table,
+.fi-ta-cell,
+.fi-ta-header-cell,
+.fi-btn,
+.fi-dropdown,
+.fi-modal,
+.fi-fo-field-wrp {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+.fi-header-heading,
+.fi-sidebar-item-label,
+.fi-ta-header-cell,
+.fi-ta-cell,
+.fi-btn-label {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+/* =========================
+   LIGHT MODE FIXES
+========================= */
+
+/* Sidebar في اللايت مود */
+html:not(.dark) .fi-sidebar,
+html:not(.dark) .fi-sidebar-header {
+    background: #1C293E !important;
+    border-right: 1px solid rgba(255,255,255,.08) !important;
+}
+
+/* لون النص في السايدبار */
+html:not(.dark) .fi-sidebar-item-label,
+html:not(.dark) .fi-sidebar-group-label,
+html:not(.dark) .fi-sidebar-item-icon {
+    color: #cbd5e1 !important;
+}
+
+/* hover */
+html:not(.dark) .fi-sidebar-item a:hover {
+    background: rgba(255,255,255,.08) !important;
+}
+
+/* active */
+html:not(.dark) .fi-sidebar-item-active > a {
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    color: white !important;
+}
+
+/* Navbar في اللايت مود */
+html:not(.dark) .fi-topbar nav {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    box-shadow: 0 8px 20px rgba(15,23,42,.05) !important;
+}
+
+/* النص في الناف */
+html:not(.dark) .fi-topbar {
+    color: #111827 !important;
+}
+
+
+/* =========================
+   SIDEBAR LOGO
+========================= */
+
+.fi-logo,
+.fi-sidebar-header span,
+.fi-sidebar-header {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+/* =========================
+   SIDEBAR ACTIVE BUTTON (SOLID)
+========================= */
+
+.fi-sidebar-item-active > a {
+    background: #334155 !important; /* لون هادي */
+    box-shadow: none !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+}
+
+.fi-sidebar-item-active span,
+.fi-sidebar-item-active svg {
+    color: #ffffff !important;
+}
+
+/* hover كمان يبقى ناعم */
+.fi-sidebar-item a:hover {
+    background: rgba(255,255,255,.06) !important;
+}
+
+/* شيل أي gradient قديم */
+.fi-sidebar-item-active > a::before {
+    display: none !important;
+}
+
+
+/* =========================
+   SIDEBAR ACTIVE EXACT STYLE
+========================= */
+
+.fi-sidebar-item-active > a {
+    background: #334155 !important; /* نفس اللون اللي في الصورة */
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+}
+
+/* النص والأيقونة */
+.fi-sidebar-item-active span,
+.fi-sidebar-item-active svg {
+    color: #e5e7eb !important;
+}
+
+/* hover */
+.fi-sidebar-item a:hover {
+    background: rgba(255,255,255,0.05) !important;
+}
+
+/* شيل أي gradient نهائي */
+.fi-sidebar-item-active > a::before {
+    display: none !important;
+}
+
+
+/* =========================
+   SIDEBAR ACTIVE - LIGHT & DARK
+========================= */
+
+html .fi-sidebar .fi-sidebar-item-active > a,
+html.dark .fi-sidebar .fi-sidebar-item-active > a,
+html:not(.dark) .fi-sidebar .fi-sidebar-item-active > a {
+    background: #334155 !important;
+    background-image: none !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+}
+
+html .fi-sidebar .fi-sidebar-item-active span,
+html .fi-sidebar .fi-sidebar-item-active svg,
+html.dark .fi-sidebar .fi-sidebar-item-active span,
+html.dark .fi-sidebar .fi-sidebar-item-active svg,
+html:not(.dark) .fi-sidebar .fi-sidebar-item-active span,
+html:not(.dark) .fi-sidebar .fi-sidebar-item-active svg {
+    color: #e5e7eb !important;
+}
+
+html .fi-sidebar .fi-sidebar-item-active > a::before,
+html.dark .fi-sidebar .fi-sidebar-item-active > a::before,
+html:not(.dark) .fi-sidebar .fi-sidebar-item-active > a::before {
+    display: none !important;
+    opacity: 0 !important;
+    background: none !important;
+}
+
+/* =========================
+   LOGIN PAGE DESIGN
+========================= */
+
+.fi-simple-layout {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(20, 184, 166, .22), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(37, 99, 235, .18), transparent 32%),
+        linear-gradient(135deg, #f8fafc 0%, #eef4ff 100%) !important;
+}
+
+.dark .fi-simple-layout {
+    background:
+        radial-gradient(circle at 25% 20%, rgba(20, 184, 166, .18), transparent 32%),
+        radial-gradient(circle at 75% 15%, rgba(37, 99, 235, .16), transparent 34%),
+        #0B1324 !important;
+}
+
+.fi-simple-main {
+    background: rgba(255, 255, 255, .82) !important;
+    backdrop-filter: blur(18px) !important;
+    border: 1px solid rgba(148, 163, 184, .22) !important;
+    border-radius: 26px !important;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .14) !important;
+    padding: 42px !important;
+}
+
+.dark .fi-simple-main {
+    background: rgba(28, 41, 62, .78) !important;
+    border: 1px solid rgba(255, 255, 255, .08) !important;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .45) !important;
+}
+
+.fi-simple-header img {
+    max-height: 72px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    margin-bottom: 14px !important;
+}
+
+.fi-simple-header-heading {
+    font-weight: 900 !important;
+    color: #0f172a !important;
+}
+
+.dark .fi-simple-header-heading {
+    color: #ffffff !important;
+}
+
+.fi-simple-main .fi-input-wrp {
+    border-radius: 14px !important;
+}
+
+.fi-simple-main .fi-btn-color-primary {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    box-shadow: 0 12px 28px rgba(15, 118, 110, .28) !important;
+}
+
+.fi-simple-main .fi-btn-color-primary:hover {
+    background: #115e59 !important;
+}
+
+.dark .fi-simple-main .fi-btn-color-primary {
+    background: #14b8a6 !important;
+    color: #06201d !important;
+}
+
+.dark .fi-simple-main .fi-btn-color-primary:hover {
+    background: #2dd4bf !important;
+}
